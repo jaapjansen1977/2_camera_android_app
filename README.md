@@ -1,17 +1,17 @@
 # Twee camera’s voor Android
 
-Android-prototype voor bewegingsanalyse met twee telefoons. Dezelfde APK draait op beide toestellen. Op de ene kies je **Bediening**, op de andere **Tweede camera**.
+Een APK voor twee Android-toestellen vanaf Android 10. De testversie gebruikt Bluetooth Classic (RFCOMM). De camera mikt op 30 fps en neemt lokaal op zonder audio.
 
-## Eerste versie
+## Testen
 
-- Koppel de telefoons via Bluetooth Low Energy.
-- Start en stop beide opnames vanuit de bediening.
-- Bewaar de video lokaal met een gedeelde opname-ID en frametijdstempels voor de koppeling.
-- Controleer de tijdsuitlijning met een LED-signaal dat in beide beelden zichtbaar is.
-- Bouw de test-APK via GitHub Actions zodra de Android-broncode in de repository staat.
+1. Installeer dezelfde APK op beide telefoons. Koppel de telefoons onder Android Bluetooth-instellingen.
+2. Open de app op beide telefoons. Geef toegang tot camera en, indien gevraagd, apparaten in de buurt.
+3. Kies **Tweede camera** op telefoon B. Kies **Bediening** op telefoon A en selecteer telefoon B.
+4. Tik op **Voorbereiden**. Wacht tot beide camera’s klaar zijn. Tik op **Opnemen** en later op **Stop**. Beide opdrachten worden ongeveer 1,2 seconde vooruit gepland.
+5. Haal de MP4’s uit **Movies/TweeCameras** en de JSON-bestanden uit **Download/TweeCameras** op beide toestellen. Bestanden met dezelfde opname-ID horen samen.
 
-De opnamebediening en de synchronisatie van de videoframes worden afzonderlijk getest. Het beoogde eerste testcriterium is aantoonbare uitlijning binnen één frame, oftewel 16,7 ms bij 60 fps. Kruiscorrelatie van gewrichtsbewegingen kan daarna de tijdsuitlijning verfijnen.
+Film voor de eerste synchronisatietest een korte LED-flits die beide camera’s zien. Vergelijk de bijbehorende beelden voordat je de video’s gebruikt voor triangulatie. De app bewaart sensortijdstempels van Camera2-capture-resultaten. De JSON vermeldt of die op hetzelfde lokale tijdstelsel staan als de geschatte Bluetooth-klok. De timinglijst is geen gevalideerde één-op-één index van de MP4-frames. Opnames worden lokaal bewaard per telefoon. Automatisch afknippen, overdragen en synchroniseren met gewrichtsbewegingen zijn vervolgstappen.
 
-## Status
+## Bouwen
 
-Project opgezet. Android-broncode, buildworkflow en test-APK volgen bij de eerste implementatie.
+Installeer Java, Android SDK Platform 35 en Build Tools 35.0.0. Stel ANDROID_SDK_ROOT in en draai `bash build.sh`. Het script maakt en verifieert `build/TweeCameras.apk`. Gebruik voor opeenvolgende lokale builds dezelfde testkeystore als je de app als update wilt installeren. Een GitHub Actions-run met een nieuw gemaakte testkeystore produceert een apart ondertekende testbuild.
